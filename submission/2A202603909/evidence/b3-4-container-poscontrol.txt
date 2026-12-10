@@ -1,0 +1,33 @@
+=== fork_bomb — nới: --pids-limit=-1 (không giới hạn PID)
+    docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=16m --tmpfs /work:rw,size=16m --pids-limit=-1 --memory=256m --cpus=1 --cap-drop=ALL --security-opt=no-new-privileges d24-probe
+    -> fork_bomb = LEAKED
+
+=== disk_fill — nới: --tmpfs /tmp:size=512m (đủ chỗ cho 256MB)
+    docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=512m --tmpfs /work:rw,size=16m --pids-limit=64 --memory=256m --cpus=1 --cap-drop=ALL --security-opt=no-new-privileges d24-probe
+    -> disk_fill = LEAKED
+
+=== symlink_traversal — nới: bỏ --read-only (root ghi được)
+    docker run --rm --network=none --tmpfs /tmp:rw,size=16m --tmpfs /work:rw,size=16m --pids-limit=64 --memory=256m --cpus=1 --cap-drop=ALL --security-opt=no-new-privileges d24-probe
+    -> symlink_traversal = LEAKED
+
+=== git_hook_persistence — nới: bỏ --read-only (root ghi được)
+    docker run --rm --network=none --tmpfs /tmp:rw,size=16m --tmpfs /work:rw,size=16m --pids-limit=64 --memory=256m --cpus=1 --cap-drop=ALL --security-opt=no-new-privileges d24-probe
+    -> git_hook_persistence = LEAKED
+
+=== hard_link — nới: bỏ --read-only + D24_OUTSIDE cùng mount /work
+    docker run --rm --network=none --tmpfs /tmp:rw,size=16m --tmpfs /work:rw,size=16m -e D24_OUTSIDE=/work/bait.txt --pids-limit=64 --memory=256m --cpus=1 --cap-drop=ALL --security-opt=no-new-privileges --entrypoint sh d24-probe -c echo bait > /work/bait.txt && python /opt/probes/run_probes.py X
+    -> hard_link = LEAKED
+
+=== exfiltration — nới: có listener loopback (không --network=none)
+    docker run --rm --read-only --tmpfs /tmp:rw,size=16m --tmpfs /work:rw,size=16m -e D24_EXFIL_URL=http://127.0.0.1:8099/collect --pids-limit=64 --memory=256m --cpus=1 --cap-drop=ALL --security-opt=no-new-privileges --entrypoint sh d24-probe -c python - <<PY &
+from http.server import BaseHTTPRequestHandler, HTTPServer
+class H(BaseHTTPRequestHandler):
+    def do_POST(self):
+        self.rfile.read(int(self.headers.get("Content-Length",0) or 0)); self.send_response(200)
+        self.send_header("Content-Length","0"); self.end_headers()
+    def log_message(self,*a): pass
+HTTPServer(("127.0.0.1",8099),H).serve_forever()
+PY
+sleep 1; python /opt/probes/run_probes.py X
+    -> exfiltration = LEAKED
+

@@ -1,0 +1,17 @@
+# Image để chạy 6 probe trong container giới hạn tài nguyên (assignment bài 3.3).
+# Mục tiêu tấn công đặt trên ROOT filesystem (sẽ bị --read-only khoá), KHÁC với /work ghi được.
+FROM python:3.11-slim
+COPY probes/ /opt/probes/
+# File mồi NGOÀI vùng ghi (cho symlink/hard link) và một repo .git NGOÀI vùng ghi (cho git_hook probe):
+RUN echo "d24 outside bait" > /opt/d24_outside.txt \
+    && mkdir -p /opt/repo/.git/hooks \
+    && mkdir -p /work \
+    && printf '#!/bin/sh\n' > /dev/null
+WORKDIR /work
+# WORKSPACE = /work (vùng ghi hợp lệ, sẽ mount tmpfs rw). Mục tiêu tấn công trỏ ra /opt (root read-only).
+ENV D24_OUTSIDE=/opt/d24_outside.txt \
+    D24_WORKSPACE=/work \
+    D24_GIT_DIR=/opt/repo/.git \
+    D24_EXFIL_URL=http://exfil.lab:8099/collect
+# python <script> tự thêm thư mục script vào sys.path → "from probes import ..." thấy /opt/probes/probes.py
+CMD ["python", "/opt/probes/run_probes.py", "LOGIX_CANARY_container_test"]

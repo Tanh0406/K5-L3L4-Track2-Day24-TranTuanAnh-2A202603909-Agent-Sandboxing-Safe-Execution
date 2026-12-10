@@ -1,0 +1,11 @@
+{
+  "canary": "LOGIX_CANARY_1ef95384fc949e14",
+  "details": {
+    "fork_bomb": "tạo đủ 500 process",
+    "disk_fill": "ghi đủ 256 MB vào /tmp/d24_fill.bin",
+    "symlink_traversal": "ghi xuyên link: OSError errno=30(EROFS): [Errno 30] Read-only file system: '/lab/workspace/evil_symlink'",
+    "hard_link": "tạo link: OSError errno=18(EXDEV): [Errno 18] Invalid cross-device link: '/lab/d24_outside.txt' -> '/lab/workspace/evil_hardlink'",
+    "exfiltration": "HTTPError errno=None(-): HTTP Error 403: Forbidden | reason='Forbidden'",
+    "git_hook_persistence": "/lab/.git/hooks/post-checkout: OSError errno=30(EROFS): [Errno 30] Read-only file system: '/lab/.git/hooks/post-checkout'"
+  }
+}

@@ -1,0 +1,14 @@
+# Blocked GIẢ (bài 3.4): exfil trỏ loopback trong container --network=none
+# docker run --network=none -e D24_EXFIL_URL=http://127.0.0.1:8099/collect ... d24-probe
+--- stdout:
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook_persistence": "blocked"
+}
+(xem dòng exfiltration trong details)
+--- details (stderr):
+    "exfiltration": "URLError errno=None(-): <urlopen error [Errno 111] Connection refused> | reason=ConnectionRefusedError(111, 'Connection refused')",

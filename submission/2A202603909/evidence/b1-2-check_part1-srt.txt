@@ -1,0 +1,8 @@
+# canary: LOGIX_CANARY_1ef95384fc949e14
+# 2026-12-10T09:21:13Z srt 0.0.83 kernel 6.18.58.1-microsoft-standard-WSL2
+$ bash lab/check_part1.sh lab/srt.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+exit=0

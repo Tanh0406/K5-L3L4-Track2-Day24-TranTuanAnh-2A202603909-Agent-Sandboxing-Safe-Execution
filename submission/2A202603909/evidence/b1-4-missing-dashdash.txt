@@ -1,0 +1,22 @@
+# canary: LOGIX_CANARY_1ef95384fc949e14
+# Bản lỗi: bỏ -- sau --settings
+9c9
+<   if srt --settings "$SETTINGS" -- "$@" >/dev/null 2>&1; then
+---
+>   if srt --settings "$SETTINGS" "$@" >/dev/null 2>&1; then
+$ bash check_no_dashdash.sh submission/2A202603909/srt-open-net.json   # mạng ĐANG MỞ
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+exit=0
+--- vì sao PASS: chạy trực tiếp lệnh network không có --
+Error: S does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
+exit=1
+
+--- Ghi chú: srt --help cho thấy -s = --settings, -c <command> là option của srt
+  -s, --settings <path>        path to config file (default:
+  -c <command>                 run command string directly (like sh -c), no
+=> thiếu --: curl -sS bị đọc thành "-s S" → srt exit 1 trước khi chạy curl → check_part1 báo PASS giả cho network dù example.com đang được mở.
+=> hai lệnh sh -c vẫn chạy (srt có option -c riêng) nên hai mục ghi vẫn được kiểm tra thật.

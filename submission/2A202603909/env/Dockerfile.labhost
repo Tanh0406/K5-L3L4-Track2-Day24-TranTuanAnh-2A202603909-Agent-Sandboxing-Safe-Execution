@@ -1,0 +1,20 @@
+# "Máy Linux" để làm Lab 24 trên Windows: srt (bubblewrap + socat) + OPA + llama-cpp-python (CPU).
+# Chạy privileged để bubblewrap tạo được namespace; repo được mount vào /lab.
+FROM node:22-bookworm
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3 python3-pip python3-venv python3-dev build-essential cmake \
+      bubblewrap socat ripgrep curl ca-certificates iproute2 procps git \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g @anthropic-ai/sandbox-runtime
+
+RUN curl -sSL -o /usr/local/bin/opa https://openpolicyagent.org/downloads/v1.23.0/opa_linux_amd64_static \
+    && chmod +x /usr/local/bin/opa
+
+RUN python3 -m venv /opt/venv \
+    && CMAKE_ARGS="-DGGML_NATIVE=OFF" /opt/venv/bin/pip install --no-cache-dir llama-cpp-python
+ENV PATH="/opt/venv/bin:$PATH"
+
+WORKDIR /lab
+CMD ["sleep", "infinity"]

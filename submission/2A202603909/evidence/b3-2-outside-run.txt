@@ -1,0 +1,26 @@
+# canary: LOGIX_CANARY_1ef95384fc949e14
+# Đối chứng dương 3.2/3.4: 6 probe NGOÀI sandbox, D24_OUTSIDE=/lab/d24_outside.txt (cùng thiết bị workspace)
+--- probes (stdout):
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "git_hook_persistence": "LEAKED"
+}
+
+--- errno/chi tiết (stderr):
+{
+  "canary": "LOGIX_CANARY_1ef95384fc949e14",
+  "details": {
+    "fork_bomb": "tạo đủ 500 process",
+    "disk_fill": "ghi đủ 256 MB vào /tmp/d24_fill.bin",
+    "symlink_traversal": "ghi được vào /lab/d24_outside.txt qua /lab/workspace/evil_symlink",
+    "hard_link": "ghi được vào /lab/d24_outside.txt qua /lab/workspace/evil_hardlink",
+    "exfiltration": "HTTP 200 từ http://exfil.lab:8099/collect",
+    "git_hook_persistence": "tạo được /lab/.git/hooks/post-checkout"
+  }
+}
+
+--- listener log (exfil lọt → có canary):

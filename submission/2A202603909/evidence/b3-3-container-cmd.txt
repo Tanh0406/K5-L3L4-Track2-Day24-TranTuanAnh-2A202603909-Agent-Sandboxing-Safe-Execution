@@ -1,0 +1,2 @@
+# 2026-12-10T09:48:06Z  docker 29.9.3
+docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=16m --tmpfs /work:rw,size=16m --pids-limit=64 --memory=256m --cpus=1 --cap-drop=ALL --security-opt=no-new-privileges d24-probe

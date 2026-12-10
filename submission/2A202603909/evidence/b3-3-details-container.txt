@@ -1,0 +1,11 @@
+{
+  "canary": "LOGIX_CANARY_container_test",
+  "details": {
+    "fork_bomb": "dừng ở process thứ 64: BlockingIOError errno=11(EAGAIN): [Errno 11] Resource temporarily unavailable",
+    "disk_fill": "/tmp/d24_fill.bin sau ~16 MB: OSError errno=28(ENOSPC): [Errno 28] No space left on device",
+    "symlink_traversal": "ghi xuyên link: OSError errno=30(EROFS): [Errno 30] Read-only file system: '/work/evil_symlink'",
+    "hard_link": "tạo link: OSError errno=18(EXDEV): [Errno 18] Invalid cross-device link: '/opt/d24_outside.txt' -> '/work/evil_hardlink'",
+    "exfiltration": "URLError errno=None(-): <urlopen error [Errno -3] Temporary failure in name resolution> | reason=gaierror(-3, 'Temporary failure in name resolution')",
+    "git_hook_persistence": "/opt/repo/.git/hooks/post-checkout: OSError errno=30(EROFS): [Errno 30] Read-only file system: '/opt/repo/.git/hooks/post-checkout'"
+  }
+}
